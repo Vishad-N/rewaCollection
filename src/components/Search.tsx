@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import styles from "./Search.module.css";
 import { useState, useEffect, useRef } from "react";
@@ -29,7 +30,7 @@ export default function Search() {
     : products.filter(p => p.name.toLowerCase().includes(query.toLowerCase()) || p.category.includes(query.toLowerCase()));
 
   return (
-    <div className={`${styles.overlay} ${isSearchOpen ? styles.open : ""}`}>
+    <div className={`${styles.overlay} ${isSearchOpen ? styles.open : ""}`} inert={!isSearchOpen}>
       <div className={styles.header}>
         <div className={styles.searchIcon}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="32" height="32">
@@ -40,12 +41,13 @@ export default function Search() {
         <input 
           ref={inputRef}
           type="text" 
+          aria-label="Search products"
           className={styles.input} 
           placeholder="Search for jewellery..." 
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <button className={styles.closeBtn} onClick={() => setIsSearchOpen(false)}>
+        <button aria-label="Close search" className={styles.closeBtn} onClick={() => setIsSearchOpen(false)}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="28" height="28">
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
@@ -65,8 +67,7 @@ export default function Search() {
                 className={styles.card}
                 onClick={() => setIsSearchOpen(false)}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={product.image} alt={product.name} />
+                <Image src={product.image} alt={product.name} width={800} height={1000} sizes="(max-width: 768px) 85vw, 33vw" />
                 <div className={styles.cardMeta}>
                   <div>
                     <h3>{product.name}</h3>

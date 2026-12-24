@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./Header.module.css";
 import { useState } from "react";
@@ -26,8 +27,7 @@ export default function Header() {
           )}
         </button>
         <Link href="/" className={styles.brand}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Reva Creation" className={styles.logo} />
+          <Image src="/logo.png" alt="Reva Creation" className={styles.logo} width={56} height={56} loading="eager" fetchPriority="high" />
         </Link>
       </div>
 

@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import styles from "./contact.module.css";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Send a brief to Reva Creation. Samples in 10–14 days, production in 4–6 weeks after approval.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function Contact() {
   return (

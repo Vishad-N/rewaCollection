@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "../policy.module.css";
+
+export const metadata: Metadata = {
+  title: "Sampling Process",
+  description: "How sampling works at Reva Creation, from brief to approved sample.",
+  alternates: { canonical: "/sampling" },
+};
 
 export default function SamplingPage() {
   return (

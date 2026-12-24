@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./atelier.module.css";
 import { products } from "@/data/products";
@@ -46,10 +47,9 @@ export default function AtelierPage() {
 
       {/* Full Width Hero Image (Workbench / Tools) */}
       <section className={styles.heroImage}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img 
+        <Image 
           src="/products/at_bg.png" 
-          alt="Jewelry workshop bench" 
+          alt="Jewelry workshop bench" width={1678} height={937} sizes="(max-width: 768px) 200vw, 100vw" loading="eager" fetchPriority="high" 
         />
       </section>
 
@@ -59,8 +59,7 @@ export default function AtelierPage() {
         <div className={styles.processGrid}>
           <div className={styles.processStep}>
             <div className={styles.stepImage}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/products/at_1.jpg" alt="Sketching jewelry" />
+              <Image src="/products/at_1.jpg" alt="Sketching jewelry" width={960} height={1118} sizes="(max-width: 768px) 85vw, 25vw" />
             </div>
             <span className={styles.stepNum}>01</span>
             <h3 className={styles.stepTitle}>Brief & sampling</h3>
@@ -68,8 +67,7 @@ export default function AtelierPage() {
           </div>
           <div className={styles.processStep}>
             <div className={styles.stepImage}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/products/at_2.jpg" alt="Gold working" />
+              <Image src="/products/at_2.jpg" alt="Gold working" width={720} height={1280} sizes="(max-width: 768px) 85vw, 25vw" />
             </div>
             <span className={styles.stepNum}>02</span>
             <h3 className={styles.stepTitle}>Craft</h3>
@@ -77,8 +75,7 @@ export default function AtelierPage() {
           </div>
           <div className={styles.processStep}>
             <div className={styles.stepImage}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/products/at_3.jpg" alt="Stone setting" />
+              <Image src="/products/at_3.jpg" alt="Stone setting" width={720} height={1280} sizes="(max-width: 768px) 85vw, 25vw" />
             </div>
             <span className={styles.stepNum}>03</span>
             <h3 className={styles.stepTitle}>Finishing & QC</h3>
@@ -86,8 +83,7 @@ export default function AtelierPage() {
           </div>
           <div className={styles.processStep}>
             <div className={styles.stepImage}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/products/at_4.jpg" alt="Finished jewelry box" />
+              <Image src="/products/at_4.jpg" alt="Finished jewelry box" width={1173} height={1280} sizes="(max-width: 768px) 85vw, 25vw" />
             </div>
             <span className={styles.stepNum}>04</span>
             <h3 className={styles.stepTitle}>Pack & ship</h3>
@@ -119,30 +115,30 @@ export default function AtelierPage() {
           <form onSubmit={(e) => e.preventDefault()}>
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
-                <label>Company</label>
-                <input type="text" className={styles.formInput} placeholder="Company Name" />
+                <label htmlFor="atelier-company">Company</label>
+                <input id="atelier-company" type="text" className={styles.formInput} placeholder="Company Name" />
               </div>
               <div className={styles.formGroup}>
-                <label>Name</label>
-                <input type="text" className={styles.formInput} placeholder="Jane Doe" />
+                <label htmlFor="atelier-name">Name</label>
+                <input id="atelier-name" type="text" className={styles.formInput} placeholder="Jane Doe" />
               </div>
             </div>
             
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
-                <label>Email</label>
-                <input type="email" className={styles.formInput} placeholder="jane@example.com" />
+                <label htmlFor="atelier-email">Email</label>
+                <input id="atelier-email" type="email" className={styles.formInput} placeholder="jane@example.com" />
               </div>
               <div className={styles.formGroup}>
-                <label>Destination market</label>
-                <input type="text" className={styles.formInput} placeholder="UK, USA, etc." />
+                <label htmlFor="atelier-market">Destination market</label>
+                <input id="atelier-market" type="text" className={styles.formInput} placeholder="UK, USA, etc." />
               </div>
             </div>
 
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
-                <label>Category</label>
-                <select className={styles.formInput}>
+                <label htmlFor="atelier-category">Category</label>
+                <select id="atelier-category" className={styles.formInput}>
                   <option>Handbags</option>
                   <option>Jewellery</option>
                   <option>Home</option>
@@ -151,14 +147,14 @@ export default function AtelierPage() {
                 </select>
               </div>
               <div className={styles.formGroup}>
-                <label>Quantity or notes</label>
-                <input type="text" className={styles.formInput} placeholder="e.g. 200 units" />
+                <label htmlFor="atelier-quantity">Quantity or notes</label>
+                <input id="atelier-quantity" type="text" className={styles.formInput} placeholder="e.g. 200 units" />
               </div>
             </div>
 
             <div className={styles.formGroup}>
-              <label>Message</label>
-              <textarea 
+              <label htmlFor="atelier-message">Message</label>
+              <textarea id="atelier-message" 
                 className={styles.formInput} 
                 placeholder="Product type, quantity, and any reference."
               ></textarea>
@@ -175,8 +171,7 @@ export default function AtelierPage() {
         <div className={styles.finishedGrid}>
           {featuredWork.map((product) => (
             <Link href={`/products/${product.id}`} key={product.id} className={styles.card}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={product.image} alt={product.name} />
+              <Image src={product.image} alt={product.name} width={800} height={1000} sizes="(max-width: 768px) 85vw, 33vw" />
               <div className={styles.cardMeta}>
                 <h3>{product.name}</h3>
                 <span className={styles.cardMetal}>{product.category}</span>
@@ -189,19 +184,19 @@ export default function AtelierPage() {
       {/* Practical Trust Pre-Footer */}
       <section className={styles.trustPreFooter}>
         <div className={styles.trustPreItem}>
-          <h5>Sampling</h5>
+          <h3>Sampling</h3>
           <p>10–14 days after a complete brief</p>
         </div>
         <div className={styles.trustPreItem}>
-          <h5>Production</h5>
+          <h3>Production</h3>
           <p>4–6 weeks after approval</p>
         </div>
         <div className={styles.trustPreItem}>
-          <h5>Terms</h5>
+          <h3>Terms</h3>
           <p>FOB Delhi</p>
         </div>
         <div className={styles.trustPreItem}>
-          <h5>Developments</h5>
+          <h3>Developments</h3>
           <p>Kept confidential</p>
         </div>
       </section>

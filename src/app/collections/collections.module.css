@@ -66,7 +66,7 @@
   color: white;
 }
 
-.categoryOverlay h3 {
+.categoryOverlay h2 {
   font-family: var(--font-cormorant), serif;
   font-size: 24px;
   font-weight: 500;
@@ -322,7 +322,7 @@
   height: 20px;
 }
 
-.trustText h4 {
+.trustText h3 {
   font-size: 13px;
   font-weight: 600;
   color: var(--ink);
@@ -395,7 +395,7 @@
     flex-direction: column;
     align-items: center;
   }
-  .categoryOverlay h3 {
+  .categoryOverlay h2 {
     font-size: 12px;
     font-weight: 500;
     color: var(--ink);

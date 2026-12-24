@@ -3,12 +3,13 @@ import styles from "./gallery.module.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Gallery | Reva Creation",
+  title: "Gallery",
+  alternates: { canonical: "/gallery" },
   description: "Explore our collection of handcrafted fashion handbags, jewellery, and home furnishings.",
 };
 
 const galleryImages = Array.from({ length: 58 }, (_, i) => ({
-  image: `/gallary/${i + 1}.png`,
+  image: `/gallary/thumbs/${i + 1}.webp`,
   link: "/collections"
 }));
 

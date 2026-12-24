@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./about.module.css";
+
+export const metadata: Metadata = {
+  title: "Our Story",
+  description: "How Reva Creation and its women artisans make handbags, jewellery and home furnishings for international retailers.",
+  alternates: { canonical: "/about" },
+};
 
 export default function About() {
   return (
@@ -8,8 +16,7 @@ export default function About() {
       {/* 1. Intro */}
       <section className={styles.introSection}>
         <div className={styles.introImage}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/atelier_embroidery_1789371212302.jpg" alt="Women artisans embroidering in the atelier" />
+          <Image src="/atelier_embroidery_1789371212302.jpg" alt="Women artisans embroidering in the atelier" width={768} height={1376} sizes="(max-width: 768px) 100vw, 50vw" loading="eager" fetchPriority="high" />
         </div>
         <div className={styles.introContent}>
           <div className={styles.eyebrow}>ABOUT</div>
@@ -77,22 +84,19 @@ export default function About() {
         <h2 className={styles.sectionTitle}>What we make</h2>
         <div className={styles.categoryGrid}>
           <Link href="/collections/handbags" className={styles.categoryCard}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/products/t_handbag.webp" alt="Handbags" />
+            <Image src="/products/t_handbag.webp" alt="" width={1376} height={768} sizes="(max-width: 768px) 100vw, 33vw" />
             <div className={styles.categoryOverlay}>
               <h3>Handbags</h3>
             </div>
           </Link>
           <Link href="/collections/jewellery" className={styles.categoryCard}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/products/t_fashion.webp" alt="Fashion jewellery" />
+            <Image src="/products/t_fashion.webp" alt="" width={1536} height={2752} sizes="(max-width: 768px) 100vw, 33vw" />
             <div className={styles.categoryOverlay}>
               <h3>Fashion jewellery</h3>
             </div>
           </Link>
           <Link href="/collections/home" className={styles.categoryCard}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/products/curated_designs.webp" alt="Home furnishings" />
+            <Image src="/products/curated_designs.webp" alt="" width={2752} height={1536} sizes="(max-width: 768px) 100vw, 33vw" />
             <div className={styles.categoryOverlay}>
               <h3>Curated Designs</h3>
             </div>

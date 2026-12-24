@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./product.module.css";
 import { useState, use } from "react";
@@ -57,8 +58,7 @@ export default function ProductDetails({ params }: { params: Promise<{ id: strin
         <div className={styles.gallery}>
           <div className={styles.mainImage}>
             {product.badge && <div className={styles.discountBadge}>{product.badge}</div>}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={allImages[selectedImageIndex]} alt={product.name} />
+            <Image src={allImages[selectedImageIndex]} alt={product.name} width={800} height={1000} sizes="(max-width: 768px) 100vw, 50vw" loading="eager" fetchPriority="high" />
             <div className={`${styles.navArrow} ${styles.left}`} onClick={() => setSelectedImageIndex((prev) => (prev === 0 ? allImages.length - 1 : prev - 1))}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M15 18l-6-6 6-6" />
@@ -77,8 +77,7 @@ export default function ProductDetails({ params }: { params: Promise<{ id: strin
                 className={`${styles.thumb} ${selectedImageIndex === index ? styles.active : ""}`}
                 onClick={() => setSelectedImageIndex(index)}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img} alt={`Thumb ${index + 1}`} />
+                <Image src={img} alt={`Thumb ${index + 1}`} width={800} height={1000} sizes="100px" />
               </div>
             ))}
           </div>
@@ -101,9 +100,9 @@ export default function ProductDetails({ params }: { params: Promise<{ id: strin
 
           <div className={styles.actionRow}>
             <div className={styles.quantity}>
-              <button className={styles.qtyBtn} onClick={() => setQuantity(Math.max(1, quantity - 1))}>−</button>
-              <input type="text" className={styles.qtyInput} value={quantity} readOnly />
-              <button className={styles.qtyBtn} onClick={() => setQuantity(quantity + 1)}>+</button>
+              <button aria-label="Decrease quantity" className={styles.qtyBtn} onClick={() => setQuantity(Math.max(1, quantity - 1))}>−</button>
+              <input type="text" aria-label="Quantity" className={styles.qtyInput} value={quantity} readOnly />
+              <button aria-label="Increase quantity" className={styles.qtyBtn} onClick={() => setQuantity(quantity + 1)}>+</button>
             </div>
             <button className={styles.btnPrimary} onClick={handleAddToCart}>
               Add To Cart
@@ -122,7 +121,7 @@ export default function ProductDetails({ params }: { params: Promise<{ id: strin
             >
               Enquire Now
             </a>
-            <button className={`${styles.wishlistBtn} ${isFavorite ? styles.active : ''}`} onClick={toggleFavorite}>
+            <button aria-label="Add to favourites" aria-pressed={isFavorite} className={`${styles.wishlistBtn} ${isFavorite ? styles.active : ''}`} onClick={toggleFavorite}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" />
               </svg>
@@ -151,13 +150,13 @@ export default function ProductDetails({ params }: { params: Promise<{ id: strin
             <div className={styles.metaRow}>
               <span className={styles.metaLabel}>Share :</span>
               <div className={styles.socialIcons}>
-                <a href={`https://www.facebook.com/sharer/sharer.php?u=https://revacreation.com/products/${product.id}`} target="_blank" rel="noopener noreferrer" className={styles.socialIcon}>
+                <a aria-label="Share on Facebook" href={`https://www.facebook.com/sharer/sharer.php?u=https://revacreation.com/products/${product.id}`} target="_blank" rel="noopener noreferrer" className={styles.socialIcon}>
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
                 </a>
-                <a href={`https://twitter.com/intent/tweet?url=https://revacreation.com/products/${product.id}&text=${encodeURIComponent(product.name)}`} target="_blank" rel="noopener noreferrer" className={styles.socialIcon}>
+                <a aria-label="Share on X" href={`https://twitter.com/intent/tweet?url=https://revacreation.com/products/${product.id}&text=${encodeURIComponent(product.name)}`} target="_blank" rel="noopener noreferrer" className={styles.socialIcon}>
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
                 </a>
-                <a href={`https://www.linkedin.com/sharing/share-offsite/?url=https://revacreation.com/products/${product.id}`} target="_blank" rel="noopener noreferrer" className={styles.socialIcon}>
+                <a aria-label="Share on LinkedIn" href={`https://www.linkedin.com/sharing/share-offsite/?url=https://revacreation.com/products/${product.id}`} target="_blank" rel="noopener noreferrer" className={styles.socialIcon}>
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm-1-7a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm4 7h-2v-6h2v6z"/></svg>
                 </a>
               </div>
@@ -256,11 +255,10 @@ export default function ProductDetails({ params }: { params: Promise<{ id: strin
             .map((item) => (
             <Link href={`/products/${item.id}`} key={item.id} className={styles.card}>
               {item.badge && <div className={styles.cardBadge}>{item.badge}</div>}
-              <button className={styles.cardWishlist} onClick={(e) => e.preventDefault()}>
+              <button aria-label={`Add ${item.name} to favourites`} className={styles.cardWishlist} onClick={(e) => e.preventDefault()}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" /></svg>
               </button>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.image} alt={item.name} />
+              <Image src={item.image} alt={item.name} width={800} height={1000} sizes="(max-width: 768px) 50vw, 25vw" />
               
               <div className={styles.cardMeta}>
                 <span className={styles.cardCategory}>{item.category}</span>

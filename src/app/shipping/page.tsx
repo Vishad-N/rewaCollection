@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "../policy.module.css";
+
+export const metadata: Metadata = {
+  title: "Shipping & Delivery",
+  description: "Export shipping methods and transit times from Reva Creation.",
+  alternates: { canonical: "/shipping" },
+};
 
 export default function ShippingPage() {
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { use, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import styles from "./category.module.css";
@@ -173,8 +174,7 @@ export default function CategoryPage({
         <div className={gridClass}>
           {sortedProducts.map((product) => (
             <Link href={`/products/${product.id}`} key={product.id} className={styles.card}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={product.image} alt={product.name} />
+              <Image src={product.image} alt={product.name} width={800} height={1000} sizes="(max-width: 768px) 85vw, 33vw" />
               {product.badge && (
                 <div className={styles.badge}>
                   {product.badge}

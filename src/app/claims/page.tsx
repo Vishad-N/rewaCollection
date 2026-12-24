@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "../policy.module.css";
+
+export const metadata: Metadata = {
+  title: "Claims & Quality",
+  description: "Quality assurance and claims policy at Reva Creation.",
+  alternates: { canonical: "/claims" },
+};
 
 export default function ClaimsPage() {
   return (

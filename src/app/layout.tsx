@@ -21,8 +21,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Reva Creation — Timeless Jewellery",
-  description: "Discover exquisitely crafted jewellery inspired by the quiet beauty of heirlooms.",
+  metadataBase: new URL("https://www.revacreation.com"),
+  title: { default: "Reva Creation — Timeless Jewellery", template: "%s | Reva Creation" },
+  description:
+    "Manufacturer and exporter of handmade fashion handbags, jewellery and home furnishings, crafted by women artisans in India since 2001.",
+  openGraph: { siteName: "Reva Creation", type: "website", images: "/icon-512.png" },
 };
 
 export default function RootLayout({

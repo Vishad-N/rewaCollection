@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./Footer.module.css";
 
@@ -6,8 +7,7 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div>
         <div className={styles.footBrand}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Reva Creation" className={styles.logo} />
+          <Image src="/logo.png" alt="Reva Creation" className={styles.logo} width={56} height={56} />
           <span className={styles.brandText}>Reva Creation Pvt. Ltd.</span>
         </div>
         <p>
@@ -17,20 +17,20 @@ export default function Footer() {
         </p>
       </div>
       <div>
-        <h4>House</h4>
+        <h2>House</h2>
         <Link href="/about">Our Story</Link>
         <Link href="/atelier">Atelier</Link>
         <Link href="/ethics">Ethics & sourcing</Link>
       </div>
       <div>
-        <h4>Client Care</h4>
+        <h2>Client Care</h2>
         <Link href="/contact">Contact</Link>
         <Link href="/sampling">Sampling</Link>
         <Link href="/shipping">Shipping</Link>
         <Link href="/claims">Claims</Link>
       </div>
       <div>
-        <h4>Visit</h4>
+        <h2>Visit</h2>
         <p style={{ display: 'flex', flexDirection: 'column', gap: '8px', lineHeight: '1.4' }}>
           <span><strong>Registered Address:</strong><br/>ED/149 Scheme No. 94, Ring Road,<br/>Indore - 452016 India</span>
           <span><strong>Production Unit:</strong><br/>C-269, Sector 63,<br/>Noida (UP) Pin - 201301, India</span>

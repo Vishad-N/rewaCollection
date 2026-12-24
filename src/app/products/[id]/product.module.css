@@ -18,7 +18,7 @@
   font-weight: 500;
 }
 .breadcrumb span {
-  color: var(--sand);
+  color: var(--muted);
 }
 
 /* Top Section: Gallery + Info */

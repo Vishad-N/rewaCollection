@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./collections.module.css";
 
@@ -13,6 +15,12 @@ const collectionItems = [
   { id: "modern-beadwork-envelope", name: "Modern Beadwork Envelope", category: "Handbags", image: "/products/modern_beadwork_envelope.webp" },
 ];
 
+export const metadata: Metadata = {
+  title: "Collections",
+  description: "Lookbook of handmade handbags, fashion jewellery and home furnishings developed for retail partners.",
+  alternates: { canonical: "/collections" },
+};
+
 export default function Collections() {
   return (
     <main className={styles.page}>
@@ -27,26 +35,23 @@ export default function Collections() {
       {/* Category Strip */}
       <section className={styles.categoryStrip}>
         <Link href="/collections/fashion-jewellery" className={styles.categoryCard}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/products/fashion_jewellery_cover.jpg" alt="Fashion Jewellery" />
+          <Image src="/products/fashion_jewellery_cover.jpg" alt="" width={1024} height={1024} sizes="(max-width: 768px) 100vw, 33vw" />
           <div className={styles.categoryOverlay}>
-            <h3>Fashion Jewellery</h3>
+            <h2>Fashion Jewellery</h2>
             <span>Lookbook</span>
           </div>
         </Link>
         <Link href="/collections/handbags-accessories" className={styles.categoryCard}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/products/handbags_accessories_cover.jpg" alt="Handbags & Accessories" />
+          <Image src="/products/handbags_accessories_cover.jpg" alt="" width={1024} height={1024} sizes="(max-width: 768px) 100vw, 33vw" />
           <div className={styles.categoryOverlay}>
-            <h3>Handbags & Accessories</h3>
+            <h2>Handbags & Accessories</h2>
             <span>Lookbook</span>
           </div>
         </Link>
         <Link href="/collections/home-furnishings" className={styles.categoryCard}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/products/home_furnishings_cover.jpg" alt="Home Furnishings" />
+          <Image src="/products/home_furnishings_cover.jpg" alt="" width={1024} height={1024} sizes="(max-width: 768px) 100vw, 33vw" />
           <div className={styles.categoryOverlay}>
-            <h3>Home Furnishings</h3>
+            <h2>Home Furnishings</h2>
             <span>Lookbook</span>
           </div>
         </Link>
@@ -72,8 +77,7 @@ export default function Collections() {
       <div className={styles.grid}>
         {collectionItems.map((product) => (
           <Link href={`/products/${product.id}`} key={product.id} className={styles.card}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={product.image} alt={product.name} />
+            <Image src={product.image} alt={product.name} width={800} height={1000} sizes="(max-width: 768px) 85vw, 33vw" />
             <div className={styles.cardMeta}>
               <div>
                 <h3>{product.name}</h3>
@@ -87,8 +91,7 @@ export default function Collections() {
       {/* Editorial Break */}
       <section className={styles.editorial}>
         <div className={styles.editorialImage}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/products/made_to_brief.webp" alt="Made to your brief" />
+          <Image src="/products/made_to_brief.webp" alt="Made to your brief" width={2752} height={1536} sizes="(max-width: 768px) 100vw, 50vw" />
         </div>
         <div className={styles.editorialCopy}>
           <span>PRIVATE LABEL</span>
@@ -106,22 +109,22 @@ export default function Collections() {
       <section className={styles.trustStrip}>
         <div className={styles.trustItem}>
           <div className={styles.trustText}>
-            <h4>Export finish</h4>
+            <h3>Export finish</h3>
           </div>
         </div>
         <div className={styles.trustItem}>
           <div className={styles.trustText}>
-            <h4>Women artisans</h4>
+            <h3>Women artisans</h3>
           </div>
         </div>
         <div className={styles.trustItem}>
           <div className={styles.trustText}>
-            <h4>Sampling 10–14 days</h4>
+            <h3>Sampling 10–14 days</h3>
           </div>
         </div>
         <div className={styles.trustItem}>
           <div className={styles.trustText}>
-            <h4>Indore · MP</h4>
+            <h3>Indore · MP</h3>
           </div>
         </div>
       </section>

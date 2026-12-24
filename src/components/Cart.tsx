@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import styles from "./Cart.module.css";
 // import { formatPrice } from "@/data/products";
@@ -27,10 +28,10 @@ export default function Cart() {
         onClick={() => setIsCartOpen(false)}
       />
       
-      <div className={`${styles.cartDrawer} ${isCartOpen ? styles.open : ""}`}>
+      <div className={`${styles.cartDrawer} ${isCartOpen ? styles.open : ""}`} inert={!isCartOpen}>
         <div className={styles.header}>
           <h2>Your Cart</h2>
-          <button className={styles.closeBtn} onClick={() => setIsCartOpen(false)}>
+          <button aria-label="Close cart" className={styles.closeBtn} onClick={() => setIsCartOpen(false)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
@@ -45,8 +46,7 @@ export default function Cart() {
             items.map((item, idx) => (
               <div key={`${item.id}-${item.size}-${idx}`} className={styles.item}>
                 <div className={styles.itemImage}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.image} alt={item.name} />
+                  <Image src={item.image} alt={item.name} width={800} height={1000} sizes="80px" />
                 </div>
                 <div className={styles.itemDetails}>
                   <h4 className={styles.itemTitle}>{item.name}</h4>

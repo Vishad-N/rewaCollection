@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "../policy.module.css";
+
+export const metadata: Metadata = {
+  title: "Ethics & Sourcing",
+  description: "Labour standards and responsible material sourcing at Reva Creation.",
+  alternates: { canonical: "/ethics" },
+};
 
 export default function EthicsPage() {
   return (
