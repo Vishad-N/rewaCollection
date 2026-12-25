@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 import ReelsSection from "@/components/ReelsSection";
@@ -30,7 +29,7 @@ const GearIcon = () => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 const portfolioItems = [
   { id: "parrot-beads-bag", name: "Parrot Beaded Bag", desc: "Handbags", link: "/products/parrot-beads-bag", image: "/products/Parrot_beads_bag_1.webp" },
   { id: "beads-earrings", name: "Beaded Earrings", desc: "Fashion jewellery", link: "/products/beads-earrings", image: "/products/beads_earrings.webp" },
-  { id: "beads-bracelet", name: "Beaded Bracelet", desc: "Fashion jewellery", link: "/products/beads-bracelet", image: "/products/beads_bracellete.png" },
+  { id: "beads-bracelet", name: "Beaded Bracelet", desc: "Fashion jewellery", link: "/products/beads-bracelet", image: "/products/beads_bracellete.webp" },
   { id: "premium-handbag", name: "Premium Luxury Handbag", desc: "Handbags", link: "/products/premium-handbag", image: "/products/premium_luxy_handbag.webp" },
 ];
 
@@ -69,10 +68,10 @@ export default function Home() {
           </div>
         </div>
         <div className={styles.heroVisual}>
-          <Image
-            src="/products/hero_img.png"
-            alt="Reva Creation" width={2752} height={1536} sizes="(max-width: 768px) 660px, 100vw" loading="eager" fetchPriority="high"
-          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/products/hero_img.webp"
+            alt="Reva Creation" fetchPriority="high" />
         </div>
       </section>
 
@@ -98,7 +97,8 @@ export default function Home() {
           </Link>
         </div>
         <div className={styles.aboutPhoto}>
-          <Image src="/products/about_us_img.png" alt="Reva Creation atelier" width={2752} height={1536} sizes="(max-width: 768px) 100vw, 50vw" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/products/about_us_img.webp" alt="Reva Creation atelier" />
         </div>
       </section>
 
@@ -151,15 +151,18 @@ export default function Home() {
             <div className={styles.featuresRight}>
               <div className={styles.collage}>
                 <div className={styles.collageItem1Wrapper}>
-                  <Image src="/products/home_img1.webp" alt="Home image 1" width={1536} height={2752} sizes="(max-width: 768px) 60vw, 33vw" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/products/home_img1.webp" alt="Home image 1" />
                   <div className={styles.collageCaption}>Handcrafted items</div>
                 </div>
                 <div className={styles.collageItem2Wrapper}>
-                  <Image src="/products/home_img2.webp" alt="Home image 2" width={1920} height={1080} sizes="(max-width: 768px) 60vw, 33vw" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/products/home_img2.webp" alt="Home image 2" />
                   <div className={styles.collageCaption}>Modern aesthetics</div>
                 </div>
                 <div className={styles.collageInset}>
-                  <Image src="/products/home_img3.webp" alt="Home image 3" width={768} height={1376} sizes="(max-width: 768px) 50vw, 20vw" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/products/home_img3.webp" alt="Home image 3" />
                 </div>
               </div>
             </div>
@@ -169,31 +172,36 @@ export default function Home() {
             <div className={styles.materialsList}>
               <div className={styles.materialItem}>
                 <div className={styles.materialSwatch}>
-                  <Image src="/products/raffia_category.jpg" alt="Raffia" style={{ objectPosition: "center center" }} width={1024} height={1024} sizes="120px" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/products/raffia_category.webp" alt="Raffia" style={{ objectPosition: "center center" }} />
                 </div>
                 <span>Raffia</span>
               </div>
               <div className={styles.materialItem}>
                 <div className={styles.materialSwatch}>
-                  <Image src="/products/canvas_category.jpg" alt="Canvas" style={{ objectPosition: "bottom left" }} width={1024} height={1024} sizes="120px" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/products/canvas_category.webp" alt="Canvas" style={{ objectPosition: "bottom left" }} />
                 </div>
                 <span>Canvas</span>
               </div>
               <div className={styles.materialItem}>
                 <div className={styles.materialSwatch}>
-                  <Image src="/products/cotton_category.jpg" alt="Cotton" style={{ objectPosition: "center 20%" }} width={1024} height={1024} sizes="120px" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/products/cotton_category.webp" alt="Cotton" style={{ objectPosition: "center 20%" }} />
                 </div>
                 <span>Cotton</span>
               </div>
               <div className={styles.materialItem}>
                 <div className={styles.materialSwatch}>
-                  <Image src="/products/beads_category.jpg" alt="Beads" style={{ objectPosition: "center center" }} width={1024} height={1024} sizes="120px" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/products/beads_category.webp" alt="Beads" style={{ objectPosition: "center center" }} />
                 </div>
                 <span>Beads</span>
               </div>
               <div className={styles.materialItem}>
                 <div className={styles.materialSwatch}>
-                  <Image src="/products/metal_category.jpg" alt="Metal" style={{ objectPosition: "center center" }} width={1024} height={1024} sizes="120px" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/products/metal_category.webp" alt="Metal" style={{ objectPosition: "center center" }} />
                 </div>
                 <span>Metal</span>
               </div>
@@ -216,7 +224,8 @@ export default function Home() {
         <div className={styles.grid}>
           {portfolioItems.map((product) => (
             <Link href={product.link} key={product.id} className={styles.card}>
-              <Image src={product.image} alt={product.name} width={800} height={1000} sizes="(max-width: 768px) 85vw, 33vw" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={product.image} alt={product.name} />
               <div className={styles.cardMeta}>
                 <div>
                   <h3>{product.name}</h3>
@@ -242,7 +251,8 @@ export default function Home() {
         <div className={styles.prCards}>
           <div className={styles.prCard}>
             <div className={styles.prImgWrapper}>
-              <Image src="/products/fashion_jewellery_cover.jpg" alt="Fashion Jewellery" width={1024} height={1024} sizes="(max-width: 768px) 100vw, 33vw" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/products/fashion_jewellery_cover.webp" alt="Fashion Jewellery" />
             </div>
             <h3>Fashion Jewellery</h3>
             <ul>
@@ -256,7 +266,8 @@ export default function Home() {
           </div>
           <div className={styles.prCard}>
             <div className={styles.prImgWrapper}>
-              <Image src="/products/handbags_accessories_cover.jpg" alt="Handbags & Accessories" width={1024} height={1024} sizes="(max-width: 768px) 100vw, 33vw" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/products/handbags_accessories_cover.webp" alt="Handbags & Accessories" />
             </div>
             <h3>Handbags & Accessories</h3>
             <ul>
@@ -268,7 +279,8 @@ export default function Home() {
           </div>
           <div className={styles.prCard}>
             <div className={styles.prImgWrapper}>
-              <Image src="/products/home_furnishings_cover.jpg" alt="Home Furnishings" width={1024} height={1024} sizes="(max-width: 768px) 100vw, 33vw" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/products/home_furnishings_cover.webp" alt="Home Furnishings" />
             </div>
             <h3>Home Furnishings</h3>
             <ul>
@@ -395,49 +407,49 @@ export default function Home() {
             <div className={styles.certCard}>
               <div className={styles.certIcon}><SparkleIcon /></div>
               <div className={styles.certContent}>
-                <h3>EPCH</h3>
+                <h4 role="heading" aria-level={3}>EPCH</h4>
                 <p>(Export Promotion Council for Handicrafts)</p>
               </div>
             </div>
             <div className={styles.certCard}>
               <div className={styles.certIcon}><GlobeAltIcon /></div>
               <div className={styles.certContent}>
-                <h3>ITPO</h3>
+                <h4 role="heading" aria-level={3}>ITPO</h4>
                 <p>(India Trade Promotion Organisation)</p>
               </div>
             </div>
             <div className={styles.certCard}>
               <div className={styles.certIcon}><NetworkIcon /></div>
               <div className={styles.certContent}>
-                <h3>IFCCI</h3>
+                <h4 role="heading" aria-level={3}>IFCCI</h4>
                 <p>(Indo-France Chamber of Commerce & Industry)</p>
               </div>
             </div>
             <div className={styles.certCard}>
               <div className={styles.certIcon}><HandshakeIcon /></div>
               <div className={styles.certContent}>
-                <h3>IICCI</h3>
+                <h4 role="heading" aria-level={3}>IICCI</h4>
                 <p>(Indo Italian Chamber of Commerce & Industry)</p>
               </div>
             </div>
             <div className={styles.certCard}>
               <div className={styles.certIcon}><BuildingIcon /></div>
               <div className={styles.certContent}>
-                <h3>FISME</h3>
+                <h4 role="heading" aria-level={3}>FISME</h4>
                 <p>(Federation of Indian Micro and Small & Medium Enterprises)</p>
               </div>
             </div>
             <div className={styles.certCard}>
               <div className={styles.certIcon}><TagIcon /></div>
               <div className={styles.certContent}>
-                <h3>CLE</h3>
+                <h4 role="heading" aria-level={3}>CLE</h4>
                 <p>(Council for Leather Exports)</p>
               </div>
             </div>
             <div className={`${styles.certCard} ${styles.certCardFull}`}>
               <div className={styles.certIcon}><GearIcon /></div>
               <div className={styles.certContent}>
-                <h3>IIA</h3>
+                <h4 role="heading" aria-level={3}>IIA</h4>
                 <p>(Indian Industries Association)</p>
               </div>
             </div>

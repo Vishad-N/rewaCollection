@@ -5,11 +5,11 @@ import Link from "next/link";
 import { useRef } from "react";
 
 const reels = [
-  { id: 1, label: "Sketch & sampling", url: "https://www.instagram.com/", imgSrc: "/atelier_sampling_1789371198985.jpg", videoSrc: "https://www.w3schools.com/html/mov_bbb.mp4" },
-  { id: 2, label: "Hand embroidery", url: "https://www.instagram.com/", imgSrc: "/atelier_embroidery_1789371212302.jpg", videoSrc: "https://www.w3schools.com/html/mov_bbb.mp4" },
-  { id: 3, label: "Beading & ornamentation", url: "https://www.instagram.com/", imgSrc: "/atelier_beading_1789371225188.jpg", videoSrc: "https://www.w3schools.com/html/mov_bbb.mp4" },
-  { id: 4, label: "Finishing & QC", url: "https://www.instagram.com/", imgSrc: "/atelier_finishing_1789371237480.jpg", videoSrc: "https://www.w3schools.com/html/mov_bbb.mp4" },
-  { id: 5, label: "Packed for export", url: "https://www.instagram.com/", imgSrc: "/atelier_packing_1789371334467.jpg", videoSrc: "https://www.w3schools.com/html/mov_bbb.mp4" },
+  { id: 1, label: "Sketch & sampling", url: "https://www.instagram.com/", imgSrc: "/atelier_sampling_1789371198985.webp", videoSrc: "https://www.w3schools.com/html/mov_bbb.mp4" },
+  { id: 2, label: "Hand embroidery", url: "https://www.instagram.com/", imgSrc: "/atelier_embroidery_1789371212302.webp", videoSrc: "https://www.w3schools.com/html/mov_bbb.mp4" },
+  { id: 3, label: "Beading & ornamentation", url: "https://www.instagram.com/", imgSrc: "/atelier_beading_1789371225188.webp", videoSrc: "https://www.w3schools.com/html/mov_bbb.mp4" },
+  { id: 4, label: "Finishing & QC", url: "https://www.instagram.com/", imgSrc: "/atelier_finishing_1789371237480.webp", videoSrc: "https://www.w3schools.com/html/mov_bbb.mp4" },
+  { id: 5, label: "Packed for export", url: "https://www.instagram.com/", imgSrc: "/atelier_packing_1789371334467.webp", videoSrc: "https://www.w3schools.com/html/mov_bbb.mp4" },
 ];
 
 function ReelCard({ reel }: { reel: { id: number; label: string; url: string; imgSrc: string; videoSrc: string } }) {

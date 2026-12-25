@@ -375,7 +375,7 @@
 .missionBanner {
   position: relative;
   width: 100%;
-  background-image: url('/products/about_us_bg.webp');
+  background-image: url('/products/about_us_img.webp');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

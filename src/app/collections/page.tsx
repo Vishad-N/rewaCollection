@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import styles from "./collections.module.css";
 
@@ -35,23 +34,26 @@ export default function Collections() {
       {/* Category Strip */}
       <section className={styles.categoryStrip}>
         <Link href="/collections/fashion-jewellery" className={styles.categoryCard}>
-          <Image src="/products/fashion_jewellery_cover.jpg" alt="" width={1024} height={1024} sizes="(max-width: 768px) 100vw, 33vw" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/products/fashion_jewellery_cover.webp" alt="" />
           <div className={styles.categoryOverlay}>
-            <h2>Fashion Jewellery</h2>
+            <h3 role="heading" aria-level={2}>Fashion Jewellery</h3>
             <span>Lookbook</span>
           </div>
         </Link>
         <Link href="/collections/handbags-accessories" className={styles.categoryCard}>
-          <Image src="/products/handbags_accessories_cover.jpg" alt="" width={1024} height={1024} sizes="(max-width: 768px) 100vw, 33vw" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/products/handbags_accessories_cover.webp" alt="" />
           <div className={styles.categoryOverlay}>
-            <h2>Handbags & Accessories</h2>
+            <h3 role="heading" aria-level={2}>Handbags & Accessories</h3>
             <span>Lookbook</span>
           </div>
         </Link>
         <Link href="/collections/home-furnishings" className={styles.categoryCard}>
-          <Image src="/products/home_furnishings_cover.jpg" alt="" width={1024} height={1024} sizes="(max-width: 768px) 100vw, 33vw" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/products/home_furnishings_cover.webp" alt="" />
           <div className={styles.categoryOverlay}>
-            <h2>Home Furnishings</h2>
+            <h3 role="heading" aria-level={2}>Home Furnishings</h3>
             <span>Lookbook</span>
           </div>
         </Link>
@@ -77,7 +79,8 @@ export default function Collections() {
       <div className={styles.grid}>
         {collectionItems.map((product) => (
           <Link href={`/products/${product.id}`} key={product.id} className={styles.card}>
-            <Image src={product.image} alt={product.name} width={800} height={1000} sizes="(max-width: 768px) 85vw, 33vw" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={product.image} alt={product.name} />
             <div className={styles.cardMeta}>
               <div>
                 <h3>{product.name}</h3>
@@ -91,7 +94,8 @@ export default function Collections() {
       {/* Editorial Break */}
       <section className={styles.editorial}>
         <div className={styles.editorialImage}>
-          <Image src="/products/made_to_brief.webp" alt="Made to your brief" width={2752} height={1536} sizes="(max-width: 768px) 100vw, 50vw" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/products/made_to_brief.webp" alt="Made to your brief" />
         </div>
         <div className={styles.editorialCopy}>
           <span>PRIVATE LABEL</span>
@@ -109,22 +113,22 @@ export default function Collections() {
       <section className={styles.trustStrip}>
         <div className={styles.trustItem}>
           <div className={styles.trustText}>
-            <h3>Export finish</h3>
+            <h4 role="heading" aria-level={3}>Export finish</h4>
           </div>
         </div>
         <div className={styles.trustItem}>
           <div className={styles.trustText}>
-            <h3>Women artisans</h3>
+            <h4 role="heading" aria-level={3}>Women artisans</h4>
           </div>
         </div>
         <div className={styles.trustItem}>
           <div className={styles.trustText}>
-            <h3>Sampling 10–14 days</h3>
+            <h4 role="heading" aria-level={3}>Sampling 10–14 days</h4>
           </div>
         </div>
         <div className={styles.trustItem}>
           <div className={styles.trustText}>
-            <h3>Indore · MP</h3>
+            <h4 role="heading" aria-level={3}>Indore · MP</h4>
           </div>
         </div>
       </section>

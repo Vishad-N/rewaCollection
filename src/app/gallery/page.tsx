@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const galleryImages = Array.from({ length: 58 }, (_, i) => ({
-  image: `/gallary/thumbs/${i + 1}.webp`,
+  image: `/gallary/full/${i + 1}.webp`,
   link: "/collections"
 }));
 

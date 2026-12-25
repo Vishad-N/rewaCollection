@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import styles from "./Search.module.css";
 import { useState, useEffect, useRef } from "react";
@@ -67,7 +66,8 @@ export default function Search() {
                 className={styles.card}
                 onClick={() => setIsSearchOpen(false)}
               >
-                <Image src={product.image} alt={product.name} width={800} height={1000} sizes="(max-width: 768px) 85vw, 33vw" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={product.image} alt={product.name} />
                 <div className={styles.cardMeta}>
                   <div>
                     <h3>{product.name}</h3>

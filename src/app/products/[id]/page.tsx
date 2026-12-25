@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import styles from "./product.module.css";
 import { useState, use } from "react";
@@ -21,9 +20,9 @@ export default function ProductDetails({ params }: { params: Promise<{ id: strin
   
   const allImages = product.images || [
     product.image,
-    "/imagine_images/md0OH.jpg",
-    "/imagine_images/9rvvk.jpg",
-    "/imagine_images/d4U7S.jpg"
+    "/imagine_images/md0OH.webp",
+    "/imagine_images/9rvvk.webp",
+    "/imagine_images/d4U7S.webp"
   ];
 
   const handleAddToCart = () => {
@@ -58,7 +57,8 @@ export default function ProductDetails({ params }: { params: Promise<{ id: strin
         <div className={styles.gallery}>
           <div className={styles.mainImage}>
             {product.badge && <div className={styles.discountBadge}>{product.badge}</div>}
-            <Image src={allImages[selectedImageIndex]} alt={product.name} width={800} height={1000} sizes="(max-width: 768px) 100vw, 50vw" loading="eager" fetchPriority="high" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={allImages[selectedImageIndex]} alt={product.name} fetchPriority="high" />
             <div className={`${styles.navArrow} ${styles.left}`} onClick={() => setSelectedImageIndex((prev) => (prev === 0 ? allImages.length - 1 : prev - 1))}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M15 18l-6-6 6-6" />
@@ -77,7 +77,8 @@ export default function ProductDetails({ params }: { params: Promise<{ id: strin
                 className={`${styles.thumb} ${selectedImageIndex === index ? styles.active : ""}`}
                 onClick={() => setSelectedImageIndex(index)}
               >
-                <Image src={img} alt={`Thumb ${index + 1}`} width={800} height={1000} sizes="100px" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img} alt={`Thumb ${index + 1}`} />
               </div>
             ))}
           </div>
@@ -258,7 +259,8 @@ export default function ProductDetails({ params }: { params: Promise<{ id: strin
               <button aria-label={`Add ${item.name} to favourites`} className={styles.cardWishlist} onClick={(e) => e.preventDefault()}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" /></svg>
               </button>
-              <Image src={item.image} alt={item.name} width={800} height={1000} sizes="(max-width: 768px) 50vw, 25vw" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.image} alt={item.name} />
               
               <div className={styles.cardMeta}>
                 <span className={styles.cardCategory}>{item.category}</span>

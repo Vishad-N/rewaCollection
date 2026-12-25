@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import styles from "./Cart.module.css";
 // import { formatPrice } from "@/data/products";
@@ -46,7 +45,8 @@ export default function Cart() {
             items.map((item, idx) => (
               <div key={`${item.id}-${item.size}-${idx}`} className={styles.item}>
                 <div className={styles.itemImage}>
-                  <Image src={item.image} alt={item.name} width={800} height={1000} sizes="80px" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={item.image} alt={item.name} />
                 </div>
                 <div className={styles.itemDetails}>
                   <h4 className={styles.itemTitle}>{item.name}</h4>

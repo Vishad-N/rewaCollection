@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import styles from "./atelier.module.css";
 import { products } from "@/data/products";
@@ -47,10 +46,10 @@ export default function AtelierPage() {
 
       {/* Full Width Hero Image (Workbench / Tools) */}
       <section className={styles.heroImage}>
-        <Image 
-          src="/products/at_bg.png" 
-          alt="Jewelry workshop bench" width={1678} height={937} sizes="(max-width: 768px) 200vw, 100vw" loading="eager" fetchPriority="high" 
-        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/products/at_bg.webp"
+          alt="Jewelry workshop bench" fetchPriority="high" />
       </section>
 
       {/* The Process */}
@@ -59,7 +58,8 @@ export default function AtelierPage() {
         <div className={styles.processGrid}>
           <div className={styles.processStep}>
             <div className={styles.stepImage}>
-              <Image src="/products/at_1.jpg" alt="Sketching jewelry" width={960} height={1118} sizes="(max-width: 768px) 85vw, 25vw" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/products/at_1.jpg" alt="Sketching jewelry" />
             </div>
             <span className={styles.stepNum}>01</span>
             <h3 className={styles.stepTitle}>Brief & sampling</h3>
@@ -67,7 +67,8 @@ export default function AtelierPage() {
           </div>
           <div className={styles.processStep}>
             <div className={styles.stepImage}>
-              <Image src="/products/at_2.jpg" alt="Gold working" width={720} height={1280} sizes="(max-width: 768px) 85vw, 25vw" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/products/at_2.jpg" alt="Gold working" />
             </div>
             <span className={styles.stepNum}>02</span>
             <h3 className={styles.stepTitle}>Craft</h3>
@@ -75,7 +76,8 @@ export default function AtelierPage() {
           </div>
           <div className={styles.processStep}>
             <div className={styles.stepImage}>
-              <Image src="/products/at_3.jpg" alt="Stone setting" width={720} height={1280} sizes="(max-width: 768px) 85vw, 25vw" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/products/at_3.jpg" alt="Stone setting" />
             </div>
             <span className={styles.stepNum}>03</span>
             <h3 className={styles.stepTitle}>Finishing & QC</h3>
@@ -83,7 +85,8 @@ export default function AtelierPage() {
           </div>
           <div className={styles.processStep}>
             <div className={styles.stepImage}>
-              <Image src="/products/at_4.jpg" alt="Finished jewelry box" width={1173} height={1280} sizes="(max-width: 768px) 85vw, 25vw" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/products/at_4.jpg" alt="Finished jewelry box" />
             </div>
             <span className={styles.stepNum}>04</span>
             <h3 className={styles.stepTitle}>Pack & ship</h3>
@@ -171,7 +174,8 @@ export default function AtelierPage() {
         <div className={styles.finishedGrid}>
           {featuredWork.map((product) => (
             <Link href={`/products/${product.id}`} key={product.id} className={styles.card}>
-              <Image src={product.image} alt={product.name} width={800} height={1000} sizes="(max-width: 768px) 85vw, 33vw" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={product.image} alt={product.name} />
               <div className={styles.cardMeta}>
                 <h3>{product.name}</h3>
                 <span className={styles.cardMetal}>{product.category}</span>
@@ -184,19 +188,19 @@ export default function AtelierPage() {
       {/* Practical Trust Pre-Footer */}
       <section className={styles.trustPreFooter}>
         <div className={styles.trustPreItem}>
-          <h3>Sampling</h3>
+          <h5 role="heading" aria-level={3}>Sampling</h5>
           <p>10–14 days after a complete brief</p>
         </div>
         <div className={styles.trustPreItem}>
-          <h3>Production</h3>
+          <h5 role="heading" aria-level={3}>Production</h5>
           <p>4–6 weeks after approval</p>
         </div>
         <div className={styles.trustPreItem}>
-          <h3>Terms</h3>
+          <h5 role="heading" aria-level={3}>Terms</h5>
           <p>FOB Delhi</p>
         </div>
         <div className={styles.trustPreItem}>
-          <h3>Developments</h3>
+          <h5 role="heading" aria-level={3}>Developments</h5>
           <p>Kept confidential</p>
         </div>
       </section>

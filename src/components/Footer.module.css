@@ -6,7 +6,7 @@
   gap: 40px;
 }
 
-.footer h2 {
+.footer h4 {
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -17,7 +17,7 @@
 .footer a {
   font-size: 13px;
   color: var(--muted);
-  line-height: 2;
+  line-height: 1.8;
   font-weight: 300;
   display: block;
 }
